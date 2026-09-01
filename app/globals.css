@@ -1,0 +1,102 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-lightBlue: #173855;
+  --color-darkBlue: #102940;
+  --color-white: #ffffff;
+  --font-display: 'Oswald-Regular', sans-serif;
+  --font-oswald-300: 'Oswald-Light', sans-serif;
+  --font-oswald-400: 'Oswald-Regular', sans-serif;
+  --font-oswald-500: 'Oswald-Medium', sans-serif;
+  --font-oswald-600: 'Oswald-SemiBold', sans-serif;
+  --font-oswald-700: 'Oswald-Bold', sans-serif;
+  --font-oswald: 'Oswald-Regular', sans-serif;
+}
+
+@font-face {
+  font-family: 'Oswald-Light';
+  src: url('/fonts/Oswald-Light.ttf') format('truetype');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Oswald-Regular';
+  src: url('/fonts/Oswald-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Oswald-Medium';
+  src: url('/fonts/Oswald-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Oswald-SemiBold';
+  src: url('/fonts/Oswald-SemiBold.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Oswald-Bold';
+  src: url('/fonts/Oswald-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+body {
+  background-color: #f5f5f5;
+}
+
+@keyframes slide-in-right {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-slide-in-right {
+  animation: slide-in-right 0.3s ease-out;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.3s ease-out;
+}
+
+@layer base {
+  h1 {
+    @apply text-2xl font-bold text-white font-oswald;
+  }
+  h2 {
+    @apply text-xl font-bold text-white font-oswald;
+  }
+  h3 {
+    @apply text-lg font-bold text-white font-oswald;
+  }
+  a {
+    @apply text-blue-500 underline underline-offset-2;
+  }
+  p {
+    @apply text-white text-sm;
+  }
+}
