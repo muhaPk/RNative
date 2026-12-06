@@ -1,7 +1,9 @@
 export const header = {
   ro: {
-    title: 'APPY',
-    description: 'Noi\ntransformăm\nideile în\nproduse\ndigitale.',
+    title: 'RNative.com',
+    description: 'Aplicație \nmobilă \npentru \nafacerea dvs.',
     sendRequest: 'Trimiteți o cerere',
+    businessText: 'Păstrați clienții, creșteți vânzările repetate și amintiți-i de dvs. prin notificări push.',
+    discussApp: 'Discutați despre aplicație',
   },
 };

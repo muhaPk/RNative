@@ -17,7 +17,7 @@ const Header = () => {
         <div className='flex flex-row justify-start items-center'>
           <Image
             src='/images/logo.png'
-            alt='RNATIVE logo'
+            alt='RNative.com logo'
             width={150}
             height={150}
             className='h-24 w-auto'
@@ -29,14 +29,6 @@ const Header = () => {
         </div>
 
         <div className='flex flex-row items-center gap-4'>
-          
-          <button
-            type='button'
-            onClick={() => setIsFormOpen(true)}
-            className='hidden sm:block border-1 border-white text-white font-bold py-2 px-4 text-sm rounded cursor-pointer transition-colors'
-          >
-            {t('sendRequest')}
-          </button>
           <LanguageToggle />
 
           <h1>78 728 551</h1>
@@ -54,13 +46,32 @@ const Header = () => {
         />
       </div>
 
-      <div className='flex flex-row justify-end items-start w-1/2 h-full bg-dark'>
-        <h1 className='text-right lg:mr-48 md:mr-42 sm:mr-34 mr-29 lg:mt-88 md:mt-94 sm:mt-82 mt-76 lg:text-7xl md:text-4xl sm:text-2xl text-xl whitespace-pre-line'>
-          {t('description')}
+      <div className='flex flex-col justify-center items-end w-1/2 h-full bg-dark pr-48'>
+        <h1 className='text-right lg:text-7xl md:text-4xl sm:text-2xl text-xl whitespace-pre-line'>
+          {(() => {
+            const lines = t('description').split('\n');
+            return (
+              <>
+                <span className='text-sky-400'>{lines.slice(0, 2).join('\n')}</span>
+                {lines.length > 2 ? '\n' + lines.slice(2).join('\n') : null}
+              </>
+            );
+          })()}
         </h1>
       </div>
 
-      <div className='flex flex-row justify-start items-start w-1/2 h-full bg-darkBlue' />
+      <div className='flex flex-col justify-center items-start w-1/2 h-full bg-darkBlue pl-48'>
+        <p className='text-white/80 lg:text-lg text-base max-w-[480px] whitespace-pre-line'>
+          {t('businessText')}
+        </p>
+        <button
+          type='button'
+          onClick={() => setIsFormOpen(true)}
+          className='mt-10 border-1 border-white text-white font-bold py-3 px-8 text-sm rounded cursor-pointer transition-colors hover:bg-white/10'
+        >
+          {t('discussApp')}
+        </button>
+      </div>
 
       <Modal isOpen={isFormOpen} onClose={() => setIsFormOpen(false)}>
         <Form />

@@ -1,7 +1,9 @@
 export const header = {
   en: {
-    title: 'APPY',
-    description: 'We\nturn\nideas into\ndigital\nproducts.',
+    title: 'RNative.com',
+    description: 'Mobile \napp \nfor your \nbusiness.',
     sendRequest: 'Send a request',
+    businessText: 'Keep your customers, boost repeat sales and remind them about you with push notifications.',
+    discussApp: 'Discuss the app',
   },
 };

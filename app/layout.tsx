@@ -2,9 +2,9 @@ import type { Metadata } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'APPY - Mobile App Development Agency | Turn Ideas Into Digital Products',
+  title: 'RNative.com - Mobile App Development Agency | Turn Ideas Into Digital Products',
   description:
-    'We turn ideas into digital products. Professional mobile app development for iOS and Android. Portfolio of successful apps including MapView, CineVerse, FitFlow, and more.',
+    'RNative.com turns ideas into digital products. Professional mobile app development for iOS and Android. Portfolio of successful apps including MapView, CineVerse, FitFlow, and more.',
   keywords: [
     'mobile app development',
     'iOS development',
@@ -12,14 +12,15 @@ export const metadata: Metadata = {
     'React Native',
     'app development agency',
     'custom mobile apps',
-    'APPY',
+    'RNative.com',
+    'RNative',
   ],
   openGraph: {
-    title: 'APPY - Mobile App Development Agency',
-    description: 'We turn ideas into digital products. Professional mobile app development.',
+    title: 'RNative.com - Mobile App Development Agency',
+    description: 'RNative.com turns ideas into digital products. Professional mobile app development.',
     type: 'website',
     locale: 'ru_RU',
-    siteName: 'APPY',
+    siteName: 'RNative.com',
   },
   robots: {
     index: true,
