@@ -6,5 +6,6 @@ export const header = {
     businessText: 'Păstrați clienții, creșteți vânzările repetate și amintiți-i de dvs. prin notificări push.',
     discussApp: 'Contact',
     contacts: 'Contacte',
+    rightsReserved: 'Toate drepturile rezervate.',
   },
 };

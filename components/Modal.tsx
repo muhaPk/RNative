@@ -24,11 +24,11 @@ const Modal = ({ isOpen, onClose, children }: ModalProps) => {
 
   return (
     <div
-      className='fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4'
+      className='fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-0 sm:p-4'
       onClick={onClose}
     >
       <div
-        className='relative w-full max-w-lg bg-darkBlue rounded-2xl p-8 shadow-2xl'
+        className='relative w-full h-full sm:h-auto sm:max-w-lg bg-darkBlue rounded-none sm:rounded-2xl p-6 sm:p-8 shadow-2xl overflow-y-auto'
         onClick={(e) => e.stopPropagation()}
       >
         <button

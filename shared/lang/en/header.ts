@@ -6,5 +6,6 @@ export const header = {
     businessText: 'Keep your customers, boost repeat sales and remind them about you with push notifications.',
     discussApp: 'Contact',
     contacts: 'Contacts',
+    rightsReserved: 'All rights reserved.',
   },
 };
