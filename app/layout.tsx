@@ -15,6 +15,11 @@ export const metadata: Metadata = {
     'RNative.com',
     'RNative',
   ],
+  icons: {
+    icon: '/favicon.png',
+    shortcut: '/favicon.png',
+    apple: '/favicon.png',
+  },
   openGraph: {
     title: 'RNative.com - Mobile App Development Agency',
     description: 'RNative.com turns ideas into digital products. Professional mobile app development.',

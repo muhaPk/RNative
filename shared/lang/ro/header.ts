@@ -4,6 +4,7 @@ export const header = {
     description: 'Aplicație \nmobilă \npentru \nafacerea dvs.',
     sendRequest: 'Trimiteți o cerere',
     businessText: 'Păstrați clienții, creșteți vânzările repetate și amintiți-i de dvs. prin notificări push.',
-    discussApp: 'Discutați despre aplicație',
+    discussApp: 'Contact',
+    contacts: 'Contacte',
   },
 };

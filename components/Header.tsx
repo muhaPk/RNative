@@ -14,25 +14,18 @@ const Header = () => {
   return (
     <div className='relative flex flex-row w-full min-h-260 h-screen bg-lightBlue'>
       <div className='absolute top-4 left-1/2 w-full px-4 max-w-7xl mx-auto transform -translate-x-1/2 flex flex-row justify-between'>
+
         <div className='flex flex-row justify-start items-center'>
-          <Image
-            src='/images/logo.png'
-            alt='RNative.com logo'
-            width={150}
-            height={150}
-            className='h-24 w-auto'
-          />
-          <div className='flex flex-col justify-start items-start'>
-            <h1 className='lg:text-6xl text-4xl uppercase'>Mobile</h1>
-            <p className='uppercase text-2xl'>Development</p>
-          </div>
+          <h2 className="relative inline-block py-[0.2em] px-[0.25em] text-white text-4xl sm:text-5xl md:text-7xl font-extrabold leading-none tracking-tight before:content-[''] before:absolute before:top-0 before:left-0 before:w-[0.5em] before:h-[0.5em] before:border-t-[0.12em] before:border-l-[0.12em] before:border-[#4CC9F0] after:content-[''] after:absolute after:bottom-0 after:right-0 after:w-[0.5em] after:h-[0.5em] after:border-b-[0.12em] after:border-r-[0.12em] after:border-white">
+            RNATIVE
+          </h2>
         </div>
 
         <div className='flex flex-row items-center gap-4'>
-          <LanguageToggle />
-
           <h1>78 728 551</h1>
+          <LanguageToggle />
         </div>
+
       </div>
 
       <div className='absolute top-50 left-1/2 transform -translate-x-1/2'>
@@ -61,15 +54,15 @@ const Header = () => {
       </div>
 
       <div className='flex flex-col justify-center items-start w-1/2 h-full bg-darkBlue pl-48'>
-        <p className='text-white/80 lg:text-lg text-base max-w-[480px] whitespace-pre-line'>
+        <p className='text-white/80 lg:text-lg text-base max-w-[480px] whitespace-pre-line md:text-sm sm:text-xs'>
           {t('businessText')}
         </p>
         <button
           type='button'
           onClick={() => setIsFormOpen(true)}
-          className='mt-10 border-1 border-white text-white font-bold py-3 px-8 text-sm rounded cursor-pointer transition-colors hover:bg-white/10'
+          className='mt-10 border border-white text-white font-bold py-3 px-8 rounded cursor-pointer transition-colors hover:bg-white/10'
         >
-          {t('discussApp')}
+          <span className='text-xs md:text-sm lg:text-lg'>{t('discussApp')}</span>
         </button>
       </div>
 

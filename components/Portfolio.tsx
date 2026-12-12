@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import useTranslations from '@/hooks/useTranslations';
 
@@ -29,6 +29,67 @@ interface PortfolioItem {
 const Portfolio = () => {
   const { t, ta } = useTranslations();
   const [selectedItem, setSelectedItem] = useState<PortfolioItem | null>(null);
+  const sliderRef = useRef<HTMLDivElement | null>(null);
+  const dragRef = useRef({ active: false, startX: 0, scrollLeft: 0 });
+  const [isDragging, setIsDragging] = useState(false);
+  const [canPrev, setCanPrev] = useState(false);
+  const [canNext, setCanNext] = useState(false);
+
+  const updateSliderState = () => {
+    const el = sliderRef.current;
+    if (!el) return;
+    const maxScroll = el.scrollWidth - el.clientWidth;
+    setCanPrev(el.scrollLeft > 4);
+    setCanNext(el.scrollLeft < maxScroll - 4);
+  };
+
+  useEffect(() => {
+    const el = sliderRef.current;
+    if (!el) return;
+    el.scrollTo({ left: 0 });
+    const t = setTimeout(updateSliderState, 50);
+    return () => clearTimeout(t);
+  }, [selectedItem]);
+
+  useEffect(() => {
+    if (!selectedItem) return;
+    const originalOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = originalOverflow;
+    };
+  }, [selectedItem]);
+
+  const scrollSlider = (direction: 'prev' | 'next') => {
+    const el = sliderRef.current;
+    if (!el) return;
+    const amount = Math.max(el.clientWidth * 0.8, 200);
+    el.scrollBy({ left: direction === 'next' ? amount : -amount, behavior: 'smooth' });
+  };
+
+  const onSliderPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== 'mouse') return;
+    const el = sliderRef.current;
+    if (!el) return;
+    dragRef.current = { active: true, startX: e.clientX, scrollLeft: el.scrollLeft };
+    setIsDragging(true);
+    el.setPointerCapture(e.pointerId);
+  };
+
+  const onSliderPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== 'mouse' || !dragRef.current.active) return;
+    const el = sliderRef.current;
+    if (!el) return;
+    const dx = e.clientX - dragRef.current.startX;
+    el.scrollLeft = dragRef.current.scrollLeft - dx;
+  };
+
+  const onSliderPointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== 'mouse') return;
+    dragRef.current.active = false;
+    setIsDragging(false);
+    updateSliderState();
+  };
 
   const portfolioItems: PortfolioItem[] = [
     {
@@ -42,7 +103,7 @@ const Portfolio = () => {
       imageHeight: 400,
       backgroundImage: '/images/guideBg.webp',
       backgroundPosition: 'right center',
-      openImages: ['/images/openSidebar/guide.png', '/images/openSidebar/guide2.png', '/images/openSidebar/guide3.png'],
+      openImages: ['/images/openSidebar/guide.png', '/images/openSidebar/guide2.png', '/images/openSidebar/guide3.png', '/images/openSidebar/guide4.png', '/images/openSidebar/guide5.png', '/images/openSidebar/guide6.png'],
       titleSidebar: t('titleSidebar'),
       subTitleSidebar: t('subTitleSidebar'),
       descriptionSidebar: t('descriptionSidebar'),
@@ -61,7 +122,7 @@ const Portfolio = () => {
       imageWidth: 160,
       imageHeight: 341,
       backgroundImage: '/images/memoryLink.jpg',
-      openImages: ['/images/openSidebar/memoryLink.jpg', '/images/openSidebar/memoryLink2.jpg', '/images/openSidebar/memoryLink3.jpg'],
+      openImages: ['/images/openSidebar/memoryLink.png', '/images/openSidebar/memoryLink2.png', '/images/openSidebar/memoryLink3.png'],
       titleSidebar: t('titleSidebar_2'),
       subTitleSidebar: t('subTitleSidebar_2'),
       descriptionSidebar: t('descriptionSidebar_2'),
@@ -81,7 +142,7 @@ const Portfolio = () => {
       imageHeight: 208,
       backgroundImage: '/images/datingBg.jpeg',
       backgroundPosition: '95% 40%',
-      openImages: ['/images/openSidebar/ringMate.png', '/images/openSidebar/ringMate_2.png', '/images/openSidebar/ringMate_3.png'],
+      openImages: ['/images/openSidebar/ringMate.png', '/images/openSidebar/ringMate_2.png', '/images/openSidebar/ringMate_3.png', '/images/openSidebar/ringMate_4.png', '/images/openSidebar/ringMate_5.png'],
       titleSidebar: t('titleSidebar_3'),
       subTitleSidebar: t('subTitleSidebar_3'),
       descriptionSidebar: t('descriptionSidebar_3'),
@@ -100,7 +161,7 @@ const Portfolio = () => {
       imageWidth: 211,
       imageHeight: 240,
       backgroundImage: '/images/financesBg.jpg',
-      openImages: ['/images/openSidebar/finances.jpg', '/images/openSidebar/finances2.jpg', '/images/openSidebar/finances3.jpg'],
+      openImages: ['/images/openSidebar/finances.png', '/images/openSidebar/finances2.png', '/images/openSidebar/finances3.png'],
       titleSidebar: t('titleSidebar_4'),
       subTitleSidebar: t('subTitleSidebar_4'),
       descriptionSidebar: t('descriptionSidebar_4'),
@@ -127,7 +188,6 @@ const Portfolio = () => {
       technologies: ['React Native', 'TypeScript', 'Zustand', 'NativeWind', 'Expo Router'],
       spanClass: 'col-span-2 sm:col-span-1 pt-14',
       imageClass: 'absolute left-20 bottom-4 h-50',
-      linkAppleStore: 'https://apps.apple.com/us/app/mapview/id6749282825',
     },
     {
       id: 6,
@@ -139,7 +199,7 @@ const Portfolio = () => {
       imageWidth: 106,
       imageHeight: 240,
       backgroundImage: '/images/cineVerseBg.webp',
-      openImages: ['/images/openSidebar/cineVerse.webp', '/images/openSidebar/cineVerse2.webp', '/images/openSidebar/cineVerse3.webp'],
+      openImages: ['/images/openSidebar/cineVerse.png', '/images/openSidebar/cineVerse2.png', '/images/openSidebar/cineVerse3.png', '/images/openSidebar/cineVerse4.png'],
       titleSidebar: t('titleSidebar_6'),
       subTitleSidebar: t('subTitleSidebar_6'),
       descriptionSidebar: t('descriptionSidebar_6'),
@@ -147,7 +207,6 @@ const Portfolio = () => {
       technologies: ['React Native', 'TypeScript', 'Zustand', 'NativeWind', 'Expo Router'],
       spanClass: 'col-span-2 sm:col-span-1 pt-14 pb-4',
       imageClass: 'absolute left-24 bottom-3 h-60',
-      linkAppleStore: 'https://apps.apple.com/us/app/cineverse-movie-library/id6751113974',
     },
     {
       id: 7,
@@ -180,7 +239,7 @@ const Portfolio = () => {
       imageWidth: 192,
       imageHeight: 240,
       backgroundImage: '/images/fitnessBg.jpg',
-      openImages: ['/images/openSidebar/fitFlow.webp', '/images/openSidebar/fitFlow2.webp', '/images/openSidebar/fitFlow3.webp'],
+      openImages: ['/images/openSidebar/fitFlow.png', '/images/openSidebar/fitFlow2.png', '/images/openSidebar/fitFlow3.png', '/images/openSidebar/fitFlow4.png'],
       titleSidebar: t('titleSidebar_8'),
       subTitleSidebar: t('subTitleSidebar_8'),
       descriptionSidebar: t('descriptionSidebar_8'),
@@ -188,7 +247,6 @@ const Portfolio = () => {
       technologies: ['React Native', 'TypeScript', 'Zustand', 'NativeWind', 'Expo Router'],
       spanClass: 'col-span-2 pt-14',
       imageClass: 'absolute left-10 top-14 h-60',
-      linkAppleStore: 'https://apps.apple.com/us/app/fitflow-fitness-tracker/id6749586054',
     },
   ];
 
@@ -230,7 +288,7 @@ const Portfolio = () => {
             className='fixed inset-0 bg-[black]/50 z-40 transition-opacity animate-fade-in'
             onClick={() => setSelectedItem(null)}
           />
-          <div className='fixed top-0 right-0 w-full md:w-128 h-full bg-[#173855] z-50 shadow-2xl transform translate-x-0 transition-transform duration-300 ease-in-out overflow-y-auto animate-slide-in-right'>
+          <div className='fixed top-0 right-0 w-full md:w-[40rem] lg:w-[40rem] max-w-full h-full bg-[#173855] z-50 shadow-2xl transform translate-x-0 transition-transform duration-300 ease-in-out overflow-y-auto animate-slide-in-right'>
             <div className='sticky top-0 border-b border-[#102940] bg-[#173855] p-4 flex justify-between items-center z-10'>
               <h2 className='text-xl font-bold text-white'>{selectedItem.titleSidebar}</h2>
               <button
@@ -245,17 +303,58 @@ const Portfolio = () => {
             </div>
 
             <div className='p-6'>
-              <div className='flex flex-row gap-2'>
-                {selectedItem.openImages?.map((imgSrc, index) => (
-                  <Image
-                    key={index}
-                    src={imgSrc}
-                    alt={`${selectedItem.title} - ${index + 1}`}
-                    width={300}
-                    height={240}
-                    className='max-h-76 object-fill rounded-lg mb-4'
-                  />
-                ))}
+              <div className='mb-4'>
+                {selectedItem.openImages?.length ? (
+                  <div className='relative'>
+                    <div
+                      ref={sliderRef}
+                      onScroll={updateSliderState}
+                      onPointerDown={selectedItem.openImages.length > 3 ? onSliderPointerDown : undefined}
+                      onPointerMove={selectedItem.openImages.length > 3 ? onSliderPointerMove : undefined}
+                      onPointerUp={selectedItem.openImages.length > 3 ? onSliderPointerUp : undefined}
+                      onPointerLeave={selectedItem.openImages.length > 3 ? onSliderPointerUp : undefined}
+                      onPointerCancel={selectedItem.openImages.length > 3 ? onSliderPointerUp : undefined}
+                      className={`flex gap-3 overflow-x-auto scroll-smooth snap-x snap-mandatory touch-pan-x select-none pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${selectedItem.openImages.length > 3 ? (isDragging ? 'md:cursor-grabbing' : 'md:cursor-grab') : 'cursor-default'}`}
+                    >
+                      {selectedItem.openImages.map((imgSrc, index) => (
+                        <div key={index} className='snap-start shrink-0'>
+                          <Image
+                            src={imgSrc}
+                            alt={`${selectedItem.title} - ${index + 1}`}
+                            width={300}
+                            height={560}
+                            draggable={false}
+                            className='h-56 sm:h-72 md:h-80 w-auto object-contain rounded-lg'
+                          />
+                        </div>
+                      ))}
+                    </div>
+                    {selectedItem.openImages.length > 3 && (
+                      <>
+                        <button
+                          onClick={() => scrollSlider('prev')}
+                          disabled={!canPrev}
+                          className='absolute left-0 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-black/70 disabled:opacity-30 disabled:hover:bg-black/50 text-white w-9 h-9 rounded-full flex items-center justify-center transition-colors z-10'
+                          aria-label='Previous images'
+                        >
+                          <svg className='w-5 h-5' fill='none' stroke='currentColor' viewBox='0 0 24 24'>
+                            <path strokeLinecap='round' strokeLinejoin='round' strokeWidth={2} d='M15 19l-7-7 7-7' />
+                          </svg>
+                        </button>
+                        <button
+                          onClick={() => scrollSlider('next')}
+                          disabled={!canNext}
+                          className='absolute right-0 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-black/70 disabled:opacity-30 disabled:hover:bg-black/50 text-white w-9 h-9 rounded-full flex items-center justify-center transition-colors z-10'
+                          aria-label='Next images'
+                        >
+                          <svg className='w-5 h-5' fill='none' stroke='currentColor' viewBox='0 0 24 24'>
+                            <path strokeLinecap='round' strokeLinejoin='round' strokeWidth={2} d='M9 5l7 7-7 7' />
+                          </svg>
+                        </button>
+                      </>
+                    )}
+                  </div>
+                ) : null}
               </div>
 
               <div className='mb-2'>
@@ -269,7 +368,7 @@ const Portfolio = () => {
                   selectedItem.functionalitySidebar.map((item, i) => (
                     <li key={i} className='flex items-start gap-2'>
                       <span className='w-1.5 h-1.5 bg-white mt-2.5 flex-shrink-0' />
-                      <span className='text-white'>{item}</span>
+                      <span className='text-white text-sm'>{item}</span>
                     </li>
                   ))}
               </ul>
@@ -288,7 +387,7 @@ const Portfolio = () => {
                   {selectedItem.technologies.map((tech, index) => (
                     <span
                       key={index}
-                      className='px-3 py-1 bg-darkBlue text-white rounded-full text-sm font-medium'
+                      className='px-3 py-1 bg-darkBlue text-white rounded-full text-xs font-medium'
                     >
                       {tech}
                     </span>

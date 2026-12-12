@@ -4,6 +4,7 @@ export const header = {
     description: 'Mobile \napp \nfor your \nbusiness.',
     sendRequest: 'Send a request',
     businessText: 'Keep your customers, boost repeat sales and remind them about you with push notifications.',
-    discussApp: 'Discuss the app',
+    discussApp: 'Contact',
+    contacts: 'Contacts',
   },
 };

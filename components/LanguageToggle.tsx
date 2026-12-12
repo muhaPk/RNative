@@ -33,14 +33,14 @@ const LanguageToggle = () => {
         type='button'
         aria-label={current.ariaLabel}
         onClick={() => setIsOpen((prev) => !prev)}
-        className='px-3 py-1 rounded text-sm transition-colors cursor-pointer bg-white/10 text-white flex items-center gap-2'
+        className='px-3 py-1 rounded text-sm transition-colors cursor-pointer text-white flex items-center gap-2'
       >
         {current.label}
-        <span className={`transition-transform ${isOpen ? 'rotate-180' : ''}`}>▾</span>
+        <span className={`transition-transform text-xl ${isOpen ? 'rotate-180' : ''}`}>▾</span>
       </button>
 
       {isOpen && (
-        <div className='absolute right-0 mt-2 rounded bg-darkBlue border border-white/20 shadow-xl z-50 overflow-hidden'>
+        <div className='absolute right-2 mt-2 rounded bg-darkBlue shadow-xl z-50 overflow-hidden'>
           {languages.map(({ code, label, ariaLabel }) => (
             <button
               key={code}
@@ -52,8 +52,8 @@ const LanguageToggle = () => {
               }}
               className={`block w-full text-left px-3 py-2 text-sm transition-colors cursor-pointer ${
                 language === code
-                  ? 'bg-white/10 text-white'
-                  : 'text-gray-300 hover:bg-white/10 hover:text-white'
+                  ? 'bg-lightBlue text-white'
+                  : 'text-gray-300 hover:bg-lightBlue hover:text-white'
               }`}
             >
               {label}
