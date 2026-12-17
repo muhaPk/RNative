@@ -95,9 +95,9 @@ const Portfolio = () => {
     {
       id: 1,
       title: t('title'),
-      titleClass: 'top-45 left-74',
+      titleClass: 'top-8 right-6 text-right min-[430px]:top-45 min-[430px]:right-auto min-[430px]:left-74 min-[430px]:text-left',
       subtitle: t('subtitle'),
-      subtitleClass: 'top-52 left-74',
+      subtitleClass: 'top-14 right-6 text-right min-[430px]:top-52 min-[430px]:right-auto min-[430px]:left-74 min-[430px]:text-left',
       image: '/images/guide.png',
       imageWidth: 273,
       imageHeight: 400,
@@ -109,8 +109,8 @@ const Portfolio = () => {
       descriptionSidebar: t('descriptionSidebar'),
       functionalitySidebar: ta('functionalitySidebar'),
       technologies: ['React Native', 'TypeScript', 'Redux Toolkit', 'NestJS', 'REST API', 'PostgreSQL', 'AWS', 'Firebase', 'Stripe'],
-      spanClass: 'col-span-2 row-span-2',
-      imageClass: 'absolute left-4 top-10 h-70 md:h-100',
+      spanClass: 'col-span-1 min-[430px]:col-span-2 row-span-2',
+      imageClass: 'absolute left-4 top-24 h-64 min-[430px]:top-10 min-[430px]:h-70 md:h-100',
     },
     {
       id: 2,
@@ -128,8 +128,8 @@ const Portfolio = () => {
       descriptionSidebar: t('descriptionSidebar_2'),
       functionalitySidebar: ta('functionalitySidebar_2'),
       technologies: ['React Native', 'Zustand', 'TypeScript', 'DigitalOcean Spaces', 'NativeWind'],
-      spanClass: 'col-span-2 min-h-[341px]',
-      imageClass: 'absolute right-12 top-0',
+      spanClass: 'col-span-1 min-[430px]:col-span-2 min-h-[341px]',
+      imageClass: 'absolute right-4 min-[430px]:right-12 top-0',
     },
     {
       id: 3,
@@ -148,8 +148,8 @@ const Portfolio = () => {
       descriptionSidebar: t('descriptionSidebar_3'),
       functionalitySidebar: ta('functionalitySidebar_3'),
       technologies: ['React Native', 'TypeScript', 'Zustand', 'NativeWind', 'Expo Router', 'Firebase'],
-      spanClass: 'col-span-2 sm:col-span-1 px-16 pt-16',
-      imageClass: 'absolute left-22 bottom-0 h-52',
+      spanClass: 'col-span-1 min-[430px]:col-span-2 sm:col-span-1 px-16 pt-16',
+      imageClass: 'absolute left-1/2 -translate-x-1/2 min-[430px]:left-22 min-[430px]:translate-x-0 bottom-0 h-52',
     },
     {
       id: 4,
@@ -167,8 +167,8 @@ const Portfolio = () => {
       descriptionSidebar: t('descriptionSidebar_4'),
       functionalitySidebar: ta('functionalitySidebar_4'),
       technologies: ['React Native', 'TypeScript', 'Zustand', 'NativeWind', 'Expo Router', 'Firebase'],
-      spanClass: 'col-span-2 sm:col-span-1 px-8 pt-8',
-      imageClass: 'absolute left-12 bottom-0 h-60',
+      spanClass: 'col-span-1 min-[430px]:col-span-2 sm:col-span-1 px-8 pt-8',
+      imageClass: 'absolute left-1/2 -translate-x-1/2 min-[430px]:left-12 min-[430px]:translate-x-0 bottom-0 h-60',
     },
     {
       id: 5,
@@ -186,8 +186,8 @@ const Portfolio = () => {
       descriptionSidebar: t('descriptionSidebar_5'),
       functionalitySidebar: ta('functionalitySidebar_5'),
       technologies: ['React Native', 'TypeScript', 'Zustand', 'NativeWind', 'Expo Router'],
-      spanClass: 'col-span-2 sm:col-span-1 pt-14',
-      imageClass: 'absolute left-20 bottom-4 h-50',
+      spanClass: 'col-span-1 min-[430px]:col-span-2 sm:col-span-1 pt-14',
+      imageClass: 'absolute left-1/2 -translate-x-1/2 min-[430px]:left-20 min-[430px]:translate-x-0 bottom-4 h-50',
     },
     {
       id: 6,
@@ -205,8 +205,8 @@ const Portfolio = () => {
       descriptionSidebar: t('descriptionSidebar_6'),
       functionalitySidebar: ta('functionalitySidebar_6'),
       technologies: ['React Native', 'TypeScript', 'Zustand', 'NativeWind', 'Expo Router'],
-      spanClass: 'col-span-2 sm:col-span-1 pt-14 pb-4',
-      imageClass: 'absolute left-24 bottom-3 h-60',
+      spanClass: 'col-span-1 min-[430px]:col-span-2 sm:col-span-1 pt-14 pb-4',
+      imageClass: 'absolute left-1/2 -translate-x-1/2 min-[430px]:left-24 min-[430px]:translate-x-0 bottom-3 h-60',
     },
     {
       id: 7,
@@ -225,16 +225,16 @@ const Portfolio = () => {
       descriptionSidebar: t('descriptionSidebar_7'),
       functionalitySidebar: ta('functionalitySidebar_7'),
       technologies: ['React Native', 'TypeScript', 'Zustand', 'NativeWind', 'Expo Router'],
-      spanClass: 'col-span-2 row-span-2 pt-14',
-      imageClass: 'absolute left-5 md:left-10 bottom-5 md:bottom-14 h-60 md:h-100',
+      spanClass: 'col-span-1 min-[430px]:col-span-2 row-span-2 pt-14',
+      imageClass: 'absolute left-5 md:left-10 bottom-5 md:bottom-14 h-56 min-[430px]:h-60 md:h-100',
       linkAppleStore: 'https://www.softportal.com/software-13783-linecam.html',
     },
     {
       id: 8,
       title: t('title_8'),
-      titleClass: 'top-15 right-14',
+      titleClass: 'top-15 right-8 min-[430px]:right-14',
       subtitle: t('subtitle_8'),
-      subtitleClass: 'top-22 right-14',
+      subtitleClass: 'top-22 right-8 min-[430px]:right-14',
       image: '/images/Timer.png',
       imageWidth: 192,
       imageHeight: 240,
@@ -245,19 +245,19 @@ const Portfolio = () => {
       descriptionSidebar: t('descriptionSidebar_8'),
       functionalitySidebar: ta('functionalitySidebar_8'),
       technologies: ['React Native', 'TypeScript', 'Zustand', 'NativeWind', 'Expo Router'],
-      spanClass: 'col-span-2 pt-14',
-      imageClass: 'absolute left-10 top-14 h-60',
+      spanClass: 'col-span-1 min-[430px]:col-span-2 pt-14',
+      imageClass: 'absolute left-6 min-[430px]:left-10 top-14 h-56 min-[430px]:h-60',
     },
   ];
 
   return (
     <>
       <div className='w-full bg-[#102940] p-2'>
-        <div className='grid grid-cols-2 lg:grid-cols-4 gap-2 max-w-7xl mx-auto'>
+        <div className='grid grid-cols-2 max-[429px]:grid-cols-1 lg:grid-cols-4 gap-2 max-w-7xl mx-auto'>
           {portfolioItems.map((item) => (
             <div
               key={item.id}
-              className={`relative flex flex-col justify-center items-center bg-[#173855] shadow-md hover:shadow-lg transition-shadow cursor-pointer min-h-90 ${item.spanClass}`}
+              className={`relative flex flex-col justify-center items-center bg-[#173855] shadow-md hover:shadow-lg transition-shadow cursor-pointer min-h-90 overflow-hidden ${item.spanClass}`}
               onClick={() => setSelectedItem(item)}
               style={{
                 backgroundImage: `url(${item.backgroundImage})`,
