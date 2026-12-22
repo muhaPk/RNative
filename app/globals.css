@@ -2,6 +2,7 @@
 
 @theme {
   --color-lightBlue: #173855;
+  --color-active: #229ED9;
   --color-darkBlue: #102940;
   --color-white: #ffffff;
   --font-display: 'Oswald-Regular', sans-serif;
@@ -51,6 +52,10 @@
   font-weight: 700;
   font-style: normal;
   font-display: swap;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {

@@ -1,15 +1,11 @@
 'use client';
 
-import { useState } from 'react';
 import Image from 'next/image';
 import LanguageToggle from '@/components/LanguageToggle';
 import useTranslations from '@/hooks/useTranslations';
-import Form from '@/components/Form';
-import Modal from '@/components/Modal';
 
 const Header = () => {
   const { t } = useTranslations();
-  const [isFormOpen, setIsFormOpen] = useState(false);
   const descriptionTitle = (() => {
     const lines = t('description').split('\n');
     return (
@@ -52,13 +48,12 @@ const Header = () => {
       </div>
 
       <div className='md:hidden flex justify-center bg-dark pb-10 px-6'>
-        <button
-          type='button'
-          onClick={() => setIsFormOpen(true)}
-          className='border border-white text-white font-bold py-3 px-8 rounded cursor-pointer transition-colors hover:bg-white/10'
+        <a
+          href='#contact'
+          className='no-underline border border-white text-white font-bold py-3 px-8 rounded cursor-pointer transition-colors hover:bg-white/10'
         >
           <span className='text-sm'>{t('discussApp')}</span>
-        </button>
+        </a>
       </div>
 
       <div className='hidden md:flex flex-col justify-center items-end w-1/2 h-full bg-dark pr-48'>
@@ -71,18 +66,13 @@ const Header = () => {
         <p className='text-white/80 lg:text-lg text-base max-w-[480px] whitespace-pre-line md:text-sm sm:text-xs'>
           {t('businessText')}
         </p>
-        <button
-          type='button'
-          onClick={() => setIsFormOpen(true)}
-          className='mt-10 border border-white text-white font-bold py-3 px-8 rounded cursor-pointer transition-colors hover:bg-white/10'
+        <a
+          href='#contact'
+          className='mt-10 no-underline border border-white text-white font-bold py-3 px-8 rounded cursor-pointer transition-colors hover:bg-white/10'
         >
           <span className='text-xs md:text-sm lg:text-lg'>{t('discussApp')}</span>
-        </button>
+        </a>
       </div>
-
-      <Modal isOpen={isFormOpen} onClose={() => setIsFormOpen(false)}>
-        <Form />
-      </Modal>
     </div>
   );
 };
