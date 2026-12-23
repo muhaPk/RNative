@@ -10,7 +10,7 @@ const Header = () => {
     const lines = t('description').split('\n');
     return (
       <>
-        <span className='text-sky-400'>{lines.slice(0, 2).join('\n')}</span>
+        <span className='text-active'>{lines.slice(0, 2).join('\n')}</span>
         {lines.length > 2 ? '\n' + lines.slice(2).join('\n') : null}
       </>
     );
@@ -68,7 +68,7 @@ const Header = () => {
         </p>
         <a
           href='#contact'
-          className='mt-10 no-underline border border-white text-white font-bold py-3 px-8 rounded cursor-pointer transition-colors hover:bg-white/10'
+          className='mt-10 no-underline border border-active text-active font-bold py-3 px-8 rounded cursor-pointer transition-colors'
         >
           <span className='text-xs md:text-sm lg:text-lg'>{t('discussApp')}</span>
         </a>
