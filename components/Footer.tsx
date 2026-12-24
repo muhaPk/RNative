@@ -17,7 +17,7 @@ const Footer = () => {
           </h2>
         </div>
 
-        <div className='flex flex-col gap-2 border-0 md:border-l-0 md:border-r-20 border-lightBlue pl-4 md:pl-0 md:pr-14 md:mt-0'>
+        <div className='flex flex-col items-center text-center md:items-start md:text-left gap-2 border-0 md:border-l-0 md:border-r-20 border-lightBlue pl-4 md:pl-0 md:pr-14 md:mt-0'>
 
           <a
               href='tel:+37378728551'
@@ -26,11 +26,12 @@ const Footer = () => {
             >
               078 728 551
             </a>
-          <p>
-            <a href='mailto:muha909@gmail.com' className='text-white no-underline text-xl font-bold'>
-              muha909@gmail.com
-            </a>
-          </p>
+          <a
+            href='mailto:muha909@gmail.com'
+            className='text-white no-underline text-xl font-bold whitespace-nowrap cursor-pointer transition-colors hover:text-active'
+          >
+            muha909@gmail.com
+          </a>
           <div className='mt-2 flex items-center gap-4'>
 
             <a
