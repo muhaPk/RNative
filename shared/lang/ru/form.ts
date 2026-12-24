@@ -1,6 +1,7 @@
 export const form = {
     ru: {
         contactsTitle: 'Контакты',
+        letsConnect: 'Давайте свяжемся',
         telLabel: 'Тел:',
         formName: 'Ваше имя',
         formEmail: 'Электронная почта',

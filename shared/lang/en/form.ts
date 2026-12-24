@@ -1,6 +1,7 @@
 export const form = {
     en: {
         contactsTitle: 'Contacts',
+        letsConnect: "Let's connect",
         telLabel: 'Tel',
         formName: 'Name',
         formEmail: 'Email',

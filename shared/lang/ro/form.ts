@@ -1,6 +1,7 @@
 export const form = {
     ro: {
         contactsTitle: 'Contacte',
+        letsConnect: 'Să luăm legătura',
         telLabel: 'Tel',
         formName: 'Nume',
         formEmail: 'Email',

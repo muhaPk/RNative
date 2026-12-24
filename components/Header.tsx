@@ -27,16 +27,32 @@ const Header = () => {
         </div>
 
         <div className='flex flex-row items-center gap-4'>
-          <h1>78 728 551</h1>
+          <a
+            href='tel:+37378728551'
+            aria-label='Call 078 728 551'
+            className='no-underline text-2xl font-bold text-white font-oswald whitespace-nowrap cursor-pointer transition-colors hover:text-active'
+          >
+            78 728 551
+          </a>
           <LanguageToggle />
         </div>
 
       </div>
 
       <div className='relative md:absolute md:top-50 md:left-1/2 md:transform md:-translate-x-1/2 flex flex-col md:flex-row items-center justify-center bg-dark md:bg-transparent pt-28 pb-8 md:pt-0 md:pb-0 overflow-hidden'>
-        <h1 className='md:hidden w-sm px-2 text-center text-4xl font-bold leading-none text-white mt-8 mb-12'>
+        <h1 className='md:hidden w-sm px-2 text-center text-4xl font-bold leading-none text-white mt-8 mb-6'>
           {descriptionTitle}
         </h1>
+
+        <div className='md:hidden flex justify-center bg-dark pb-10 px-6'>
+          <a
+            href='#contact'
+            className='no-underline border border-active text-active font-bold py-3 px-8 rounded cursor-pointer transition-colors hover:bg-white/10'
+          >
+            <span className='text-sm'>{t('discussApp')}</span>
+          </a>
+        </div>
+
         <Image
           src='/images/phone.png'
           alt='Phone mockup'
@@ -45,16 +61,9 @@ const Header = () => {
           className='relative z-0 w-[220px] max-w-[60vw] sm:w-[260px] md:w-[320px] lg:w-[360px] h-auto md:opacity-100'
           priority
         />
+
       </div>
 
-      <div className='md:hidden flex justify-center bg-dark pb-10 px-6'>
-        <a
-          href='#contact'
-          className='no-underline border border-white text-white font-bold py-3 px-8 rounded cursor-pointer transition-colors hover:bg-white/10'
-        >
-          <span className='text-sm'>{t('discussApp')}</span>
-        </a>
-      </div>
 
       <div className='hidden md:flex flex-col justify-center items-end w-1/2 h-full bg-dark pr-48'>
         <h1 className='text-right lg:text-7xl md:text-4xl sm:text-2xl text-xl whitespace-pre-line'>
@@ -68,7 +77,7 @@ const Header = () => {
         </p>
         <a
           href='#contact'
-          className='mt-10 no-underline border border-active text-active font-bold py-3 px-8 rounded cursor-pointer transition-colors'
+          className='mt-10 no-underline border border-active text-active font-bold py-3 px-8 rounded cursor-pointer transition-colors hover:bg-active'
         >
           <span className='text-xs md:text-sm lg:text-lg'>{t('discussApp')}</span>
         </a>
